@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Study Board | 高校生の勉強掲示板</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header><p class="eyebrow">STUDY TOGETHER</p><h1>Study Board</h1><p>分からないを、そのままにしない。高校生の勉強質問掲示板</p></header>
+<main>
+<section><h2>質問を投稿する</h2>
+<form action="/post" method="post">
+<label for="name">ニックネーム（任意）</label><input id="name" name="name" maxlength="30" placeholder="名無しでもOK">
+<label for="subject">教科</label><select id="subject" name="subject" required>{% for s in subjects %}<option>{{ s }}</option>{% endfor %}</select>
+<label for="message">質問・相談内容</label><textarea id="message" name="message" maxlength="500" required placeholder="分からない問題や勉強方法を質問しよう"></textarea>
+<p class="note">本名・学校名・連絡先などの個人情報は投稿しないでください。</p><button type="submit">質問を投稿する</button>
+</form></section>
+<section><h2>質問一覧（{{ messages|length }}件）</h2>
+<nav><a class="{{ 'active' if not selected else '' }}" href="/">すべて</a>{% for s in subjects %}<a class="{{ 'active' if selected == s else '' }}" href="{{ url_for('index', subject=s) }}">{{ s }}</a>{% endfor %}</nav>
+{% for m in messages %}<article><span class="tag">{{ m.get('subject', 'その他') }}</span><h3>{{ m.name }}</h3><small>{{ m.posted_at }}</small><p class="message">{{ m.text }}</p></article>{% else %}<p class="note">まだ質問がありません。最初の質問を投稿してみよう。</p>{% endfor %}
+</section></main><footer>Study Board — 学びを、みんなで。</footer>
+</body></html>
